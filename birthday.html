@@ -3,47 +3,67 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Birthday in Bloom 🌸</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#39343c">
+<title>A Little Birthday in Spring 🌸</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 html {
-  background: #24242b;
+  background: #29272e;
   scroll-behavior: smooth;
 }
 
 body {
-  background: #24242b;
-  color: #eaded5;
   font-family: 'DM Sans', sans-serif;
+  color: #eee2d9;
+  background: #29272e;
+  overflow-x: hidden;
 }
 
-.scroll-world {
-  height: 240vh;
+.world {
   position: relative;
+  height: 260vh;
 }
 
-.stage {
+.scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
   height: 100vh;
   height: 100svh;
   min-height: 560px;
-  position: sticky;
-  top: 0;
   overflow: hidden;
-  background: #38343d;
+  isolation: isolate;
+  background: #39343c;
 }
 
-#landscape {
+#canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 0;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(25,23,29,.10), transparent 55%, rgba(25,23,29,.28)),
+    linear-gradient(0deg, rgba(20,20,26,.4), transparent 35%),
+    radial-gradient(ellipse at center, transparent 35%, rgba(22,21,27,.25));
 }
 
 .grain {
@@ -51,45 +71,36 @@ body {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  opacity: .12;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-}
-
-.shade {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(25,24,30,.08), transparent 45%, rgba(25,24,30,.3)),
-    linear-gradient(0deg, rgba(23,23,29,.45), transparent 32%, rgba(23,23,29,.15));
+  opacity: .09;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
 
 .top-label {
   position: absolute;
-  z-index: 5;
-  top: 30px;
+  top: 29px;
   left: 50%;
   transform: translateX(-50%);
-  color: rgba(240,224,211,.75);
+  z-index: 5;
+  white-space: nowrap;
+  color: rgba(239,222,211,.7);
   font-size: 9px;
   letter-spacing: 4px;
-  white-space: nowrap;
   text-transform: uppercase;
 }
 
 .intro {
   position: absolute;
-  z-index: 5;
+  z-index: 4;
   left: 8%;
-  top: 42%;
+  top: 43%;
   transform: translateY(-50%);
-  max-width: 390px;
-  transition: opacity .2s;
+  width: 360px;
+  max-width: 42%;
+  transition: opacity .15s linear;
 }
 
-.intro small {
-  color: #c6a29b;
+.intro .eyebrow {
+  color: #c3a09a;
   font-size: 10px;
   letter-spacing: 4px;
   text-transform: uppercase;
@@ -97,114 +108,118 @@ body {
 
 .intro h1 {
   margin-top: 18px;
-  color: #eee0d7;
-  font: 400 clamp(55px, 7vw, 94px)/.88 'Cormorant Garamond', serif;
+  font: 400 clamp(58px, 7vw, 94px)/.88 'Cormorant Garamond', serif;
+  color: #eee1d7;
 }
 
 .intro h1 span {
   display: block;
-  color: #c7a09c;
+  color: #c29a99;
   font-style: italic;
 }
 
 .intro p {
-  margin-top: 25px;
-  max-width: 260px;
-  color: rgba(239,221,211,.72);
+  margin-top: 24px;
+  max-width: 270px;
+  color: rgba(238,221,211,.75);
   font-size: 12px;
   line-height: 1.9;
 }
 
-.scroll-hint {
+.scroll-prompt {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 36px;
-  color: #d4b5a9;
+  gap: 13px;
+  margin-top: 34px;
+  color: #d0b0a5;
   font-size: 9px;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-.scroll-line {
+.scroll-prompt span {
+  display: block;
+  width: 38px;
   height: 1px;
-  width: 42px;
-  background: #c7a09c;
-  animation: pulse 1.8s infinite;
+  background: #c49a96;
+  animation: breathe 2s ease-in-out infinite;
 }
 
-@keyframes pulse {
-  50% { width: 65px; opacity: .5; }
+@keyframes breathe {
+  50% { width: 65px; opacity: .45; }
 }
 
 .letter {
   position: absolute;
-  z-index: 6;
-  right: 9%;
+  z-index: 5;
   top: 50%;
-  width: min(380px, 35vw);
-  padding: 40px;
-  transform: translateY(calc(-50% + 35px));
-  opacity: 0;
-  background: rgba(38,35,42,.76);
-  border: 1px solid rgba(223,197,182,.2);
-  box-shadow: 0 25px 80px rgba(0,0,0,.2);
+  right: 9%;
+  width: min(390px, 36vw);
+  padding: 42px 39px;
+  background: rgba(39,35,42,.78);
+  border: 1px solid rgba(229,205,190,.22);
+  box-shadow: 0 25px 80px rgba(0,0,0,.24);
   backdrop-filter: blur(18px);
+  opacity: 0;
+  transform: translateY(calc(-50% + 35px));
   pointer-events: none;
+  transition: opacity .15s linear, transform .15s linear;
 }
 
 .letter .eyebrow {
-  color: #c69c96;
+  color: #c29a96;
   font-size: 9px;
   letter-spacing: 3px;
   text-transform: uppercase;
 }
 
 .letter h2 {
-  margin: 18px 0 24px;
-  font: 400 clamp(43px, 5vw, 64px)/.95 'Cormorant Garamond', serif;
+  margin: 19px 0 23px;
   color: #eee0d7;
+  font: 400 clamp(45px, 5vw, 66px)/.95 'Cormorant Garamond', serif;
 }
 
 .letter h2 span {
-  color: #c69c96;
+  color: #c49b98;
   font-style: italic;
 }
 
 .letter .rule {
+  width: 42px;
   height: 1px;
-  width: 40px;
-  background: #b58c85;
   margin-bottom: 23px;
+  background: #b58d85;
 }
 
 .letter p {
-  color: #d4c4bc;
+  color: #d5c6be;
   font-size: 12px;
   line-height: 2;
 }
 
 .signature {
-  margin-top: 26px;
-  color: #c69c96;
-  font: italic 25px 'Cormorant Garamond', serif;
+  margin-top: 25px;
+  color: #c49b98;
+  font: italic 26px 'Cormorant Garamond', serif;
 }
 
-.end-note {
+.bottom-label {
   position: absolute;
   z-index: 5;
-  bottom: 25px;
+  bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  color: rgba(238,218,208,.6);
+  white-space: nowrap;
+  color: rgba(238,218,208,.62);
   font-size: 9px;
   letter-spacing: 3px;
-  white-space: nowrap;
   text-transform: uppercase;
 }
 
 @media(max-width: 700px) {
-  .scroll-world { height: 230vh; }
+  .world {
+    height: 250vh;
+  }
 
   .top-label {
     top: 22px;
@@ -213,73 +228,96 @@ body {
   }
 
   .intro {
+    top: 28%;
     left: 8%;
-    top: 27%;
-    max-width: 300px;
+    width: 300px;
+    max-width: 85%;
   }
 
-  .intro h1 { font-size: 64px; }
-  .intro p { max-width: 230px; }
+  .intro h1 {
+    font-size: 65px;
+  }
+
+  .intro p {
+    max-width: 230px;
+  }
 
   .letter {
-    width: calc(100% - 40px);
-    max-width: 410px;
-    right: 20px;
     top: auto;
+    right: 20px;
     bottom: 8%;
-    padding: 27px;
-    transform: translateY(30px);
+    width: calc(100% - 40px);
+    max-width: 430px;
+    padding: 29px 27px;
+    transform: translateY(35px);
   }
 
-  .letter h2 { font-size: 49px; }
-  .letter p { font-size: 11px; }
+  .letter h2 {
+    font-size: 51px;
+  }
 
-  .end-note { font-size: 8px; }
+  .letter p {
+    font-size: 11px;
+    line-height: 1.85;
+  }
+
+  .bottom-label {
+    bottom: 15px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
 }
 
 @media(prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .scroll-line { animation: none; }
+  .scroll-prompt span { animation: none; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="scroll-world" id="world">
-  <main class="stage">
-    <canvas id="landscape"></canvas>
+<div class="world" id="world">
+  <main class="scene">
+
+    <canvas id="canvas"></canvas>
     <div class="grain"></div>
-    <div class="shade"></div>
+    <div class="vignette"></div>
 
     <div class="top-label">A little something for you · 2026</div>
 
     <section class="intro" id="intro">
-      <small>A moment in time</small>
+      <div class="eyebrow">A moment in time</div>
+
       <h1>Somewhere<br>in <span>spring.</span></h1>
+
       <p>
         A quiet little place, a sky full of memories,
         and a wish waiting just for you.
       </p>
-      <div class="scroll-hint">
-        <span class="scroll-line"></span>
+
+      <div class="scroll-prompt">
+        <span></span>
         Scroll to discover
       </div>
     </section>
 
     <article class="letter" id="letter">
       <div class="eyebrow">A wish just for you</div>
+
       <h2>Happy <span>Birthday.</span></h2>
+
       <div class="rule"></div>
 
       <p>
-        Like cherry blossoms welcoming spring, may this new chapter
-        of your life bring beautiful beginnings.
+        Like cherry blossoms welcoming spring, may this new
+        chapter of your life bring beautiful beginnings.
 
         <br><br>
 
-        May you always find sunshine after the rain, reasons to smile
-        on difficult days, and little moments that make life magical.
+        May you always find sunshine after the rain, reasons
+        to smile on difficult days, and little moments that
+        make life magical.
 
         <br><br>
 
@@ -289,368 +327,483 @@ body {
       <div class="signature">With a little love ♡</div>
     </article>
 
-    <div class="end-note">May life always be in bloom</div>
+    <div class="bottom-label">May life always be in bloom</div>
+
   </main>
 </div>
 
 <script>
-const canvas = document.getElementById("landscape");
-const ctx = canvas.getContext("2d");
+(() => {
+  "use strict";
 
-const world = document.getElementById("world");
-const intro = document.getElementById("intro");
-const letter = document.getElementById("letter");
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
 
-let W, H, DPR;
-let tree = [];
-let flowers = [];
-let fallingPetals = [];
-let scrollProgress = 0;
-let lastTime = 0;
+  const world = document.getElementById("world");
+  const intro = document.getElementById("intro");
+  const letter = document.getElementById("letter");
 
-const rand = (a,b) => a + Math.random() * (b-a);
-const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
-const smooth = t => t*t*(3-2*t);
+  let W = 0;
+  let H = 0;
+  let DPR = 1;
+  let progress = 0;
 
-function resize() {
-  W = window.innerWidth;
-  H = window.innerHeight;
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let branches = [];
+  let blossoms = [];
+  let petals = [];
 
-  canvas.width = W * DPR;
-  canvas.height = H * DPR;
-  canvas.style.width = W + "px";
-  canvas.style.height = H + "px";
+  let startTime = performance.now();
+  let previousTime = 0;
 
-  ctx.setTransform(DPR,0,0,DPR,0,0);
-  buildTree();
-}
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
-function buildTree() {
-  tree = [];
-  flowers = [];
+  const smooth = t => t * t * (3 - 2 * t);
 
-  const mobile = W < 700;
-  const rootX = mobile ? W*.12 : W*.28;
-  const rootY = H*1.04;
-  const trunkLength = Math.min(H*.37, 330);
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
 
-  function branch(x,y,angle,length,width,depth) {
-    const bend = rand(-.12,.12);
-    const curve = rand(-.16,.16);
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
 
-    const endX = x + Math.cos(angle+bend)*length;
-    const endY = y + Math.sin(angle+bend)*length;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
 
-    const controlX = (x+endX)/2 + Math.sin(angle)*length*curve;
-    const controlY = (y+endY)/2 - Math.cos(angle)*length*curve;
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
 
-    tree.push({
-      x,y,endX,endY,controlX,controlY,width,depth
-    });
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-    if(depth <= 1) {
-      const count = Math.floor(rand(4,9));
-      for(let i=0;i<count;i++) {
-        flowers.push({
-          x:endX+rand(-17,17),
-          y:endY+rand(-14,14),
-          size:rand(2.2,4.5),
-          delay:rand(0,2400),
-          rotation:rand(0,6.28),
-          count:Math.floor(rand(3,7))
-        });
+    createTree();
+    updateScroll();
+  }
+
+  // Build a naturally irregular tree.
+  function createTree() {
+    branches = [];
+    blossoms = [];
+
+    const mobile = W <= 700;
+
+    const rootX = mobile ? W * .16 : W * .27;
+    const rootY = H * 1.04;
+    const trunkLength = Math.min(H * .37, 320);
+
+    function grow(x, y, angle, length, thickness, depth) {
+      const bend = rand(-.10, .10);
+
+      const endX = x + Math.cos(angle + bend) * length;
+      const endY = y + Math.sin(angle + bend) * length;
+
+      const controlX = (x + endX) / 2 + rand(-length*.08, length*.08);
+      const controlY = (y + endY) / 2 + rand(-length*.05, length*.05);
+
+      branches.push({
+        x1: x,
+        y1: y,
+        x2: endX,
+        y2: endY,
+        cx: controlX,
+        cy: controlY,
+        width: thickness,
+        depth
+      });
+
+      if (depth <= 1) {
+        const count = Math.floor(rand(3, 7));
+
+        for (let i = 0; i < count; i++) {
+          blossoms.push({
+            x: endX + rand(-13, 13),
+            y: endY + rand(-13, 13),
+            size: rand(2.4, 4.4),
+            delay: rand(0, 2200),
+            angle: rand(0, Math.PI * 2),
+            count: Math.floor(rand(3, 7))
+          });
+        }
+
+        return;
       }
-      return;
-    }
 
-    const nextLength = length*rand(.68,.81);
-    const nextWidth = width*rand(.62,.79);
-    const spread = depth>4 ? rand(.25,.43) : rand(.38,.65);
+      const nextLength = length * rand(.68, .82);
+      const nextThickness = thickness * rand(.65, .79);
+      const spread = depth > 4 ? rand(.22, .42) : rand(.35, .67);
 
-    branch(endX,endY,angle-spread,nextLength,nextWidth,depth-1);
-    branch(endX,endY,angle+spread*rand(.75,1.25),
-      nextLength*rand(.75,1.05),nextWidth,depth-1);
-
-    if(depth>3 && Math.random()>.4) {
-      branch(endX,endY,angle+rand(-.15,.15),
-        nextLength*.82,nextWidth*.8,depth-1);
-    }
-  }
-
-  branch(rootX,rootY,-Math.PI/2, trunkLength, 21, 8);
-}
-
-function drawSky() {
-  const sky = ctx.createLinearGradient(0,0,0,H);
-  sky.addColorStop(0,"#34343e");
-  sky.addColorStop(.35,"#5d505c");
-  sky.addColorStop(.66,"#82666a");
-  sky.addColorStop(1,"#34333d");
-
-  ctx.fillStyle = sky;
-  ctx.fillRect(0,0,W,H);
-
-  // Soft, muted sun
-  const sx = W*.49;
-  const sy = H*.43;
-
-  const glow = ctx.createRadialGradient(sx,sy,5,sx,sy,H*.4);
-  glow.addColorStop(0,"rgba(218,180,150,.24)");
-  glow.addColorStop(.5,"rgba(184,139,133,.08)");
-  glow.addColorStop(1,"rgba(184,139,133,0)");
-
-  ctx.fillStyle = glow;
-  ctx.fillRect(0,0,W,H);
-
-  ctx.beginPath();
-  ctx.arc(sx,sy,Math.min(W,H)*.07,0,Math.PI*2);
-  ctx.fillStyle = "rgba(220,190,162,.48)";
-  ctx.fill();
-}
-
-function drawMountain(points, fill, offset) {
-  ctx.beginPath();
-  ctx.moveTo(points[0][0]+offset, points[0][1]);
-
-  for(let i=1;i<points.length;i++) {
-    const p = points[i];
-    ctx.lineTo(p[0]+offset,p[1]);
-  }
-
-  ctx.lineTo(W+100,H);
-  ctx.lineTo(-100,H);
-  ctx.closePath();
-  ctx.fillStyle = fill;
-  ctx.fill();
-}
-
-function drawLandscape() {
-  const p = scrollProgress;
-
-  // Far mountain layer moves very slowly
-  drawMountain([
-    [-50,H*.68],[W*.12,H*.55],[W*.25,H*.63],
-    [W*.44,H*.49],[W*.62,H*.64],[W*.82,H*.52],
-    [W+50,H*.67]
-  ],"#655762",-p*25);
-
-  // Middle mountain layer
-  drawMountain([
-    [-50,H*.75],[W*.15,H*.64],[W*.32,H*.70],
-    [W*.51,H*.59],[W*.72,H*.70],[W+50,H*.62]
-  ],"#4c454f",-p*55);
-
-  // Foreground hills
-  drawMountain([
-    [-50,H*.83],[W*.18,H*.74],[W*.35,H*.81],
-    [W*.65,H*.72],[W*.84,H*.80],[W+50,H*.73]
-  ],"#393740",-p*90);
-
-  // Lake
-  const lakeY = H*.82;
-  ctx.fillStyle = "#292a34";
-  ctx.fillRect(0,lakeY,W,H-lakeY);
-
-  for(let i=0;i<45;i++) {
-    const y = lakeY+12+i*4;
-    const x = (i*137-p*120)%(W+100);
-    ctx.fillStyle = `rgba(211,176,158,${.025+(i%4)*.012})`;
-    ctx.fillRect(x,y,rand(25,95),1);
-  }
-}
-
-function drawTree(time) {
-  const mobile = W<700;
-  const shift = scrollProgress * (mobile ? 34 : 60);
-  const sway = Math.sin(time*.00045)*1.8;
-
-  ctx.save();
-  ctx.translate(shift+sway,0);
-
-  // Main branches and twigs
-  for(const b of tree) {
-    ctx.beginPath();
-    ctx.moveTo(b.x,b.y);
-    ctx.quadraticCurveTo(b.controlX,b.controlY,b.endX,b.endY);
-
-    ctx.strokeStyle = b.depth>4 ? "#302b2c" :
-                      b.depth>2 ? "#453536" : "#604747";
-    ctx.lineWidth = b.width;
-    ctx.lineCap = "round";
-    ctx.stroke();
-
-    if(b.width>5) {
-      ctx.beginPath();
-      ctx.moveTo(b.x-b.width*.12,b.y);
-      ctx.quadraticCurveTo(
-        b.controlX-b.width*.12,b.controlY,
-        b.endX-b.width*.12,b.endY
+      grow(
+        endX, endY,
+        angle - spread,
+        nextLength,
+        nextThickness,
+        depth - 1
       );
-      ctx.strokeStyle = "rgba(181,135,111,.13)";
-      ctx.lineWidth = Math.max(1,b.width*.13);
-      ctx.stroke();
+
+      grow(
+        endX, endY,
+        angle + spread * rand(.75, 1.2),
+        nextLength * rand(.76, 1.05),
+        nextThickness,
+        depth - 1
+      );
+
+      if (depth > 3 && Math.random() > .4) {
+        grow(
+          endX, endY,
+          angle + rand(-.17, .17),
+          nextLength * .84,
+          nextThickness * .82,
+          depth - 1
+        );
+      }
+    }
+
+    // The tree leans and grows unevenly, rather than forming a cone.
+    grow(rootX, rootY, -Math.PI / 2 - .12, trunkLength, 22, 8);
+  }
+
+  function drawSky() {
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+
+    sky.addColorStop(0, "#34343e");
+    sky.addColorStop(.34, "#5d505c");
+    sky.addColorStop(.66, "#82676a");
+    sky.addColorStop(1, "#393640");
+
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    const sunX = W * .50;
+    const sunY = H * .42;
+
+    const glow = ctx.createRadialGradient(
+      sunX, sunY, 4,
+      sunX, sunY, H * .40
+    );
+
+    glow.addColorStop(0, "rgba(218,180,150,.25)");
+    glow.addColorStop(.48, "rgba(184,139,133,.08)");
+    glow.addColorStop(1, "rgba(184,139,133,0)");
+
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, Math.min(W, H) * .065, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(220,190,162,.48)";
+    ctx.fill();
+  }
+
+  function drawMountain(points, color, offset) {
+    ctx.beginPath();
+    ctx.moveTo(points[0][0] + offset, points[0][1]);
+
+    for (let i = 1; i < points.length; i++) {
+      ctx.lineTo(points[i][0] + offset, points[i][1]);
+    }
+
+    ctx.lineTo(W + 150, H + 50);
+    ctx.lineTo(-150, H + 50);
+    ctx.closePath();
+
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function drawLandscape(time) {
+    const p = progress;
+
+    // Distant mountains: slow parallax.
+    drawMountain([
+      [-100,H*.68],
+      [W*.10,H*.55],
+      [W*.24,H*.64],
+      [W*.42,H*.49],
+      [W*.61,H*.63],
+      [W*.81,H*.51],
+      [W+100,H*.67]
+    ], "#665762", -p * 28);
+
+    // Middle mountains.
+    drawMountain([
+      [-100,H*.75],
+      [W*.15,H*.64],
+      [W*.32,H*.70],
+      [W*.52,H*.59],
+      [W*.73,H*.70],
+      [W+100,H*.62]
+    ], "#4e4650", -p * 62);
+
+    // Foreground hills: faster parallax.
+    drawMountain([
+      [-100,H*.83],
+      [W*.18,H*.74],
+      [W*.36,H*.81],
+      [W*.65,H*.72],
+      [W*.85,H*.80],
+      [W+100,H*.73]
+    ], "#393740", -p * 105);
+
+    // Lake.
+    const lakeY = H * .82;
+
+    ctx.fillStyle = "#292a34";
+    ctx.fillRect(0, lakeY, W, H - lakeY);
+
+    // Soft reflection below the sun.
+    const reflection = ctx.createLinearGradient(
+      0, lakeY, 0, H
+    );
+
+    reflection.addColorStop(0, "rgba(205,165,145,.12)");
+    reflection.addColorStop(1, "rgba(205,165,145,0)");
+
+    ctx.fillStyle = reflection;
+    ctx.fillRect(W*.34, lakeY, W*.32, H-lakeY);
+
+    for (let i = 0; i < 42; i++) {
+      const y = lakeY + 10 + i * 4;
+      const x = ((i * 137) - p * 130 + W) % W;
+
+      ctx.fillStyle = `rgba(211,176,158,${.025 + (i%4)*.012})`;
+      ctx.fillRect(x, y, 25 + (i%5)*12, 1);
     }
   }
 
-  for(const f of flowers) drawFlowerCluster(f,time);
+  function drawBranches(time) {
+    const mobile = W <= 700;
 
-  ctx.restore();
-}
+    const cameraShift = progress * (mobile ? 30 : 65);
+    const sway = Math.sin(time * .00045) * 1.6;
 
-function petalShape(size, color) {
-  ctx.beginPath();
-  ctx.moveTo(0,0);
-  ctx.bezierCurveTo(
-    -size*.9,-size*.7,
-    -size*.65,-size*1.65,
-    0,-size*1.7
-  );
-  ctx.bezierCurveTo(
-    size*.65,-size*1.65,
-    size*.9,-size*.7,
-    0,0
-  );
-  ctx.fillStyle = color;
-  ctx.fill();
-}
-
-function drawBlossom(x,y,size,rotation,alpha) {
-  ctx.save();
-  ctx.translate(x,y);
-  ctx.rotate(rotation);
-  ctx.globalAlpha = alpha;
-
-  const colors = ["#c39a99","#d0aaa5","#b98d91","#dfc1b2"];
-  const color = colors[Math.floor(Math.random()*colors.length)];
-
-  for(let i=0;i<5;i++) {
     ctx.save();
-    ctx.rotate(i*Math.PI*2/5);
-    petalShape(size,color);
+    ctx.translate(cameraShift + sway, 0);
+
+    for (const b of branches) {
+      ctx.beginPath();
+      ctx.moveTo(b.x1, b.y1);
+      ctx.quadraticCurveTo(b.cx, b.cy, b.x2, b.y2);
+
+      ctx.lineCap = "round";
+      ctx.lineWidth = b.width;
+
+      ctx.strokeStyle =
+        b.depth > 5 ? "#302a2b" :
+        b.depth > 3 ? "#443536" :
+        "#634849";
+
+      ctx.stroke();
+
+      // Small bark highlight.
+      if (b.width > 6) {
+        ctx.beginPath();
+        ctx.moveTo(b.x1 - b.width*.13, b.y1);
+        ctx.quadraticCurveTo(
+          b.cx - b.width*.13,
+          b.cy,
+          b.x2 - b.width*.13,
+          b.y2
+        );
+
+        ctx.strokeStyle = "rgba(181,135,111,.13)";
+        ctx.lineWidth = Math.max(1, b.width*.12);
+        ctx.stroke();
+      }
+    }
+
+    for (const flower of blossoms) {
+      drawFlowerCluster(flower, time);
+    }
+
     ctx.restore();
   }
 
-  ctx.beginPath();
-  ctx.arc(0,0,size*.15,0,Math.PI*2);
-  ctx.fillStyle = "#c6a77c";
-  ctx.fill();
-
-  ctx.restore();
-}
-
-function drawFlowerCluster(f,time) {
-  const progress = clamp(
-    (time-lastTime-f.delay+bloomStartOffset)/1400,0,1
-  );
-
-  // The actual bloom timing is calculated against the page animation clock.
-  const bloom = clamp((time-bloomStart-f.delay)/1400,0,1);
-  if(bloom<=0) return;
-
-  ctx.save();
-  ctx.translate(f.x,f.y);
-  ctx.scale(smooth(bloom),smooth(bloom));
-
-  for(let i=0;i<f.count;i++) {
-    const a = f.rotation+i*2.4;
-    const d = i===0 ? 0 : 4+(i%3)*3;
-    drawBlossom(Math.cos(a)*d,Math.sin(a)*d,
-      f.size,a,.86);
-  }
-
-  ctx.restore();
-}
-
-let bloomStart = performance.now();
-let bloomStartOffset = 0;
-
-function createPetal() {
-  fallingPetals.push({
-    x:rand(-20,W+20),
-    y:rand(-H,0),
-    speed:rand(.35,1.1),
-    drift:rand(-.45,.45),
-    rotation:rand(0,6.28),
-    spin:rand(-.025,.025),
-    size:rand(3,6),
-    depth:rand(.35,1),
-    opacity:rand(.3,.75)
-  });
-}
-
-for(let i=0;i<40;i++) createPetal();
-
-function drawFallingPetals(time) {
-  if(Math.random()<.045 && fallingPetals.length<90) createPetal();
-
-  for(let i=fallingPetals.length-1;i>=0;i--) {
-    const p=fallingPetals[i];
-
-    p.y += p.speed;
-    p.x += p.drift+Math.sin(time*.001+p.y*.012)*.5;
-    p.rotation += p.spin;
-
+  function drawSingleFlower(x, y, size, rotation, alpha) {
     ctx.save();
-    ctx.translate(p.x,p.y);
-    ctx.scale(p.depth,p.depth);
-    ctx.rotate(p.rotation);
-    ctx.globalAlpha=p.opacity;
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.globalAlpha = alpha;
+
+    const shades = [
+      "#bd9495",
+      "#cba4a1",
+      "#b4878c",
+      "#d4b4aa"
+    ];
+
+    const color = shades[
+      Math.floor(Math.random() * shades.length)
+    ];
+
+    for (let i = 0; i < 5; i++) {
+      ctx.save();
+      ctx.rotate(i * Math.PI * 2 / 5);
+
+      ctx.beginPath();
+      ctx.ellipse(
+        0, -size*.65,
+        size*.38, size*.72,
+        0, 0, Math.PI*2
+      );
+
+      ctx.fillStyle = color;
+      ctx.fill();
+
+      ctx.restore();
+    }
 
     ctx.beginPath();
-    ctx.ellipse(0,0,p.size*.5,p.size,0,0,Math.PI*2);
-    ctx.fillStyle="#cba4a2";
+    ctx.arc(0, 0, size*.15, 0, Math.PI*2);
+    ctx.fillStyle = "#c4a37b";
     ctx.fill();
 
     ctx.restore();
+  }
 
-    if(p.y>H+30) {
-      fallingPetals.splice(i,1);
+  function drawFlowerCluster(f, time) {
+    const bloom = clamp(
+      (time - startTime - f.delay) / 1400,
+      0, 1
+    );
+
+    if (bloom <= 0) return;
+
+    const sway = Math.sin(time*.0008 + f.x*.01) * 1.3;
+
+    ctx.save();
+    ctx.translate(f.x + sway, f.y);
+    ctx.scale(smooth(bloom), smooth(bloom));
+
+    for (let i = 0; i < f.count; i++) {
+      const angle = f.angle + i * 2.4;
+      const distance = i === 0 ? 0 : 4 + (i%3)*3;
+
+      drawSingleFlower(
+        Math.cos(angle)*distance,
+        Math.sin(angle)*distance,
+        f.size,
+        angle,
+        .87
+      );
+    }
+
+    ctx.restore();
+  }
+
+  function createPetal(initial = false) {
+    petals.push({
+      x: rand(-20, W + 20),
+      y: initial ? rand(-H, H) : -20,
+      speed: rand(.4, 1.2),
+      drift: rand(-.5, .5),
+      rotation: rand(0, Math.PI*2),
+      spin: rand(-.025, .025),
+      size: rand(3, 7),
+      depth: rand(.4, 1.3),
+      opacity: rand(.3, .75)
+    });
+  }
+
+  function drawPetals(time, dt) {
+    if (Math.random() < .045 && petals.length < 100) {
+      createPetal();
+    }
+
+    for (let i = petals.length - 1; i >= 0; i--) {
+      const p = petals[i];
+
+      p.y += p.speed * dt;
+      p.x += (p.drift + Math.sin(time*.001 + p.y*.012)*.45) * dt;
+      p.rotation += p.spin * dt;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.scale(p.depth, p.depth);
+      ctx.rotate(p.rotation);
+      ctx.globalAlpha = p.opacity;
+
+      ctx.beginPath();
+      ctx.moveTo(0, -p.size);
+      ctx.bezierCurveTo(
+        p.size, -p.size*.7,
+        p.size, p.size*.6,
+        0, p.size
+      );
+      ctx.bezierCurveTo(
+        -p.size, p.size*.6,
+        -p.size, -p.size*.7,
+        0, -p.size
+      );
+
+      ctx.fillStyle = "#cba3a2";
+      ctx.fill();
+
+      ctx.restore();
+
+      if (p.y > H + 30) {
+        petals.splice(i, 1);
+      }
     }
   }
-}
 
-function updateScroll() {
-  const rect=world.getBoundingClientRect();
-  const total=world.offsetHeight-H;
-  scrollProgress=clamp(-rect.top/total,0,1);
+  function updateScroll() {
+    const rect = world.getBoundingClientRect();
+    const maxScroll = world.offsetHeight - H;
 
-  const introOpacity=1-smooth(clamp(scrollProgress/.38,0,1));
-  intro.style.opacity=introOpacity;
+    progress = maxScroll > 0
+      ? clamp(-rect.top / maxScroll, 0, 1)
+      : 0;
 
-  const reveal=smooth(clamp((scrollProgress-.28)/.45,0,1));
-  letter.style.opacity=reveal;
-  letter.style.pointerEvents=reveal>.9 ? "auto":"none";
+    const introFade = 1 - smooth(
+      clamp(progress / .32, 0, 1)
+    );
 
-  if(W>700) {
-    letter.style.transform =
-      `translateY(calc(-50% + ${(1-reveal)*35}px))`;
-  } else {
-    letter.style.transform =
-      `translateY(${(1-reveal)*30}px)`;
+    intro.style.opacity = introFade;
+
+    const reveal = smooth(
+      clamp((progress - .25) / .48, 0, 1)
+    );
+
+    letter.style.opacity = reveal;
+    letter.style.pointerEvents = reveal > .95 ? "auto" : "none";
+
+    if (W > 700) {
+      letter.style.transform =
+        `translateY(calc(-50% + ${(1-reveal)*35}px))`;
+    } else {
+      letter.style.transform =
+        `translateY(${(1-reveal)*35}px)`;
+    }
   }
-}
 
-function animate(time) {
-  ctx.clearRect(0,0,W,H);
+  function animate(time) {
+    const dt = previousTime
+      ? Math.min((time - previousTime) / 16.67, 2)
+      : 1;
 
-  drawSky();
-  drawLandscape();
-  drawTree(time);
-  drawFallingPetals(time);
+    previousTime = time;
 
-  requestAnimationFrame(animate);
-}
+    ctx.clearRect(0, 0, W, H);
 
-window.addEventListener("scroll",updateScroll,{passive:true});
-window.addEventListener("resize",()=>{
+    drawSky();
+    drawLandscape(time);
+    drawBranches(time);
+    drawPetals(time, dt);
+
+    requestAnimationFrame(animate);
+  }
+
+  // Start everything.
+  for (let i = 0; i < 48; i++) {
+    createPetal(true);
+  }
+
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  window.addEventListener("resize", resize);
+
   resize();
-  updateScroll();
-});
-
-resize();
-updateScroll();
-requestAnimationFrame(animate);
+  requestAnimationFrame(animate);
+})();
 </script>
+
 </body>
 </html>
