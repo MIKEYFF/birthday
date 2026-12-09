@@ -1,0 +1,809 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#39343c">
+<title>A Little Birthday in Spring 🌸</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: #29272e;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: #eee2d9;
+  background: #29272e;
+  overflow-x: hidden;
+}
+
+.world {
+  position: relative;
+  height: 260vh;
+}
+
+.scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #39343c;
+}
+
+#canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(25,23,29,.10), transparent 55%, rgba(25,23,29,.28)),
+    linear-gradient(0deg, rgba(20,20,26,.4), transparent 35%),
+    radial-gradient(ellipse at center, transparent 35%, rgba(22,21,27,.25));
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .09;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.top-label {
+  position: absolute;
+  top: 29px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  white-space: nowrap;
+  color: rgba(239,222,211,.7);
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.intro {
+  position: absolute;
+  z-index: 4;
+  left: 8%;
+  top: 43%;
+  transform: translateY(-50%);
+  width: 360px;
+  max-width: 42%;
+  transition: opacity .15s linear;
+}
+
+.intro .eyebrow {
+  color: #c3a09a;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  margin-top: 18px;
+  font: 400 clamp(58px, 7vw, 94px)/.88 'Cormorant Garamond', serif;
+  color: #eee1d7;
+}
+
+.intro h1 span {
+  display: block;
+  color: #c29a99;
+  font-style: italic;
+}
+
+.intro p {
+  margin-top: 24px;
+  max-width: 270px;
+  color: rgba(238,221,211,.75);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.scroll-prompt {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 34px;
+  color: #d0b0a5;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-prompt span {
+  display: block;
+  width: 38px;
+  height: 1px;
+  background: #c49a96;
+  animation: breathe 2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% { width: 65px; opacity: .45; }
+}
+
+.letter {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  right: 9%;
+  width: min(390px, 36vw);
+  padding: 42px 39px;
+  background: rgba(39,35,42,.78);
+  border: 1px solid rgba(229,205,190,.22);
+  box-shadow: 0 25px 80px rgba(0,0,0,.24);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  transform: translateY(calc(-50% + 35px));
+  pointer-events: none;
+  transition: opacity .15s linear, transform .15s linear;
+}
+
+.letter .eyebrow {
+  color: #c29a96;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.letter h2 {
+  margin: 19px 0 23px;
+  color: #eee0d7;
+  font: 400 clamp(45px, 5vw, 66px)/.95 'Cormorant Garamond', serif;
+}
+
+.letter h2 span {
+  color: #c49b98;
+  font-style: italic;
+}
+
+.letter .rule {
+  width: 42px;
+  height: 1px;
+  margin-bottom: 23px;
+  background: #b58d85;
+}
+
+.letter p {
+  color: #d5c6be;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.signature {
+  margin-top: 25px;
+  color: #c49b98;
+  font: italic 26px 'Cormorant Garamond', serif;
+}
+
+.bottom-label {
+  position: absolute;
+  z-index: 5;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: rgba(238,218,208,.62);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+@media(max-width: 700px) {
+  .world {
+    height: 250vh;
+  }
+
+  .top-label {
+    top: 22px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .intro {
+    top: 28%;
+    left: 8%;
+    width: 300px;
+    max-width: 85%;
+  }
+
+  .intro h1 {
+    font-size: 65px;
+  }
+
+  .intro p {
+    max-width: 230px;
+  }
+
+  .letter {
+    top: auto;
+    right: 20px;
+    bottom: 8%;
+    width: calc(100% - 40px);
+    max-width: 430px;
+    padding: 29px 27px;
+    transform: translateY(35px);
+  }
+
+  .letter h2 {
+    font-size: 51px;
+  }
+
+  .letter p {
+    font-size: 11px;
+    line-height: 1.85;
+  }
+
+  .bottom-label {
+    bottom: 15px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-prompt span { animation: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="world" id="world">
+  <main class="scene">
+
+    <canvas id="canvas"></canvas>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+
+    <div class="top-label">A little something for you · 2026</div>
+
+    <section class="intro" id="intro">
+      <div class="eyebrow">A moment in time</div>
+
+      <h1>Somewhere<br>in <span>spring.</span></h1>
+
+      <p>
+        A quiet little place, a sky full of memories,
+        and a wish waiting just for you.
+      </p>
+
+      <div class="scroll-prompt">
+        <span></span>
+        Scroll to discover
+      </div>
+    </section>
+
+    <article class="letter" id="letter">
+      <div class="eyebrow">A wish just for you</div>
+
+      <h2>Happy <span>Birthday.</span></h2>
+
+      <div class="rule"></div>
+
+      <p>
+        Like cherry blossoms welcoming spring, may this new
+        chapter of your life bring beautiful beginnings.
+
+        <br><br>
+
+        May you always find sunshine after the rain, reasons
+        to smile on difficult days, and little moments that
+        make life magical.
+
+        <br><br>
+
+        Keep growing, keep dreaming, and never stop blooming.
+      </p>
+
+      <div class="signature">With a little love ♡</div>
+    </article>
+
+    <div class="bottom-label">May life always be in bloom</div>
+
+  </main>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+
+  const world = document.getElementById("world");
+  const intro = document.getElementById("intro");
+  const letter = document.getElementById("letter");
+
+  let W = 0;
+  let H = 0;
+  let DPR = 1;
+  let progress = 0;
+
+  let branches = [];
+  let blossoms = [];
+  let petals = [];
+
+  let startTime = performance.now();
+  let previousTime = 0;
+
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  const smooth = t => t * t * (3 - 2 * t);
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    createTree();
+    updateScroll();
+  }
+
+  // Build a naturally irregular tree.
+  function createTree() {
+    branches = [];
+    blossoms = [];
+
+    const mobile = W <= 700;
+
+    const rootX = mobile ? W * .16 : W * .27;
+    const rootY = H * 1.04;
+    const trunkLength = Math.min(H * .37, 320);
+
+    function grow(x, y, angle, length, thickness, depth) {
+      const bend = rand(-.10, .10);
+
+      const endX = x + Math.cos(angle + bend) * length;
+      const endY = y + Math.sin(angle + bend) * length;
+
+      const controlX = (x + endX) / 2 + rand(-length*.08, length*.08);
+      const controlY = (y + endY) / 2 + rand(-length*.05, length*.05);
+
+      branches.push({
+        x1: x,
+        y1: y,
+        x2: endX,
+        y2: endY,
+        cx: controlX,
+        cy: controlY,
+        width: thickness,
+        depth
+      });
+
+      if (depth <= 1) {
+        const count = Math.floor(rand(3, 7));
+
+        for (let i = 0; i < count; i++) {
+          blossoms.push({
+            x: endX + rand(-13, 13),
+            y: endY + rand(-13, 13),
+            size: rand(2.4, 4.4),
+            delay: rand(0, 2200),
+            angle: rand(0, Math.PI * 2),
+            count: Math.floor(rand(3, 7))
+          });
+        }
+
+        return;
+      }
+
+      const nextLength = length * rand(.68, .82);
+      const nextThickness = thickness * rand(.65, .79);
+      const spread = depth > 4 ? rand(.22, .42) : rand(.35, .67);
+
+      grow(
+        endX, endY,
+        angle - spread,
+        nextLength,
+        nextThickness,
+        depth - 1
+      );
+
+      grow(
+        endX, endY,
+        angle + spread * rand(.75, 1.2),
+        nextLength * rand(.76, 1.05),
+        nextThickness,
+        depth - 1
+      );
+
+      if (depth > 3 && Math.random() > .4) {
+        grow(
+          endX, endY,
+          angle + rand(-.17, .17),
+          nextLength * .84,
+          nextThickness * .82,
+          depth - 1
+        );
+      }
+    }
+
+    // The tree leans and grows unevenly, rather than forming a cone.
+    grow(rootX, rootY, -Math.PI / 2 - .12, trunkLength, 22, 8);
+  }
+
+  function drawSky() {
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+
+    sky.addColorStop(0, "#34343e");
+    sky.addColorStop(.34, "#5d505c");
+    sky.addColorStop(.66, "#82676a");
+    sky.addColorStop(1, "#393640");
+
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    const sunX = W * .50;
+    const sunY = H * .42;
+
+    const glow = ctx.createRadialGradient(
+      sunX, sunY, 4,
+      sunX, sunY, H * .40
+    );
+
+    glow.addColorStop(0, "rgba(218,180,150,.25)");
+    glow.addColorStop(.48, "rgba(184,139,133,.08)");
+    glow.addColorStop(1, "rgba(184,139,133,0)");
+
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, Math.min(W, H) * .065, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(220,190,162,.48)";
+    ctx.fill();
+  }
+
+  function drawMountain(points, color, offset) {
+    ctx.beginPath();
+    ctx.moveTo(points[0][0] + offset, points[0][1]);
+
+    for (let i = 1; i < points.length; i++) {
+      ctx.lineTo(points[i][0] + offset, points[i][1]);
+    }
+
+    ctx.lineTo(W + 150, H + 50);
+    ctx.lineTo(-150, H + 50);
+    ctx.closePath();
+
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function drawLandscape(time) {
+    const p = progress;
+
+    // Distant mountains: slow parallax.
+    drawMountain([
+      [-100,H*.68],
+      [W*.10,H*.55],
+      [W*.24,H*.64],
+      [W*.42,H*.49],
+      [W*.61,H*.63],
+      [W*.81,H*.51],
+      [W+100,H*.67]
+    ], "#665762", -p * 28);
+
+    // Middle mountains.
+    drawMountain([
+      [-100,H*.75],
+      [W*.15,H*.64],
+      [W*.32,H*.70],
+      [W*.52,H*.59],
+      [W*.73,H*.70],
+      [W+100,H*.62]
+    ], "#4e4650", -p * 62);
+
+    // Foreground hills: faster parallax.
+    drawMountain([
+      [-100,H*.83],
+      [W*.18,H*.74],
+      [W*.36,H*.81],
+      [W*.65,H*.72],
+      [W*.85,H*.80],
+      [W+100,H*.73]
+    ], "#393740", -p * 105);
+
+    // Lake.
+    const lakeY = H * .82;
+
+    ctx.fillStyle = "#292a34";
+    ctx.fillRect(0, lakeY, W, H - lakeY);
+
+    // Soft reflection below the sun.
+    const reflection = ctx.createLinearGradient(
+      0, lakeY, 0, H
+    );
+
+    reflection.addColorStop(0, "rgba(205,165,145,.12)");
+    reflection.addColorStop(1, "rgba(205,165,145,0)");
+
+    ctx.fillStyle = reflection;
+    ctx.fillRect(W*.34, lakeY, W*.32, H-lakeY);
+
+    for (let i = 0; i < 42; i++) {
+      const y = lakeY + 10 + i * 4;
+      const x = ((i * 137) - p * 130 + W) % W;
+
+      ctx.fillStyle = `rgba(211,176,158,${.025 + (i%4)*.012})`;
+      ctx.fillRect(x, y, 25 + (i%5)*12, 1);
+    }
+  }
+
+  function drawBranches(time) {
+    const mobile = W <= 700;
+
+    const cameraShift = progress * (mobile ? 30 : 65);
+    const sway = Math.sin(time * .00045) * 1.6;
+
+    ctx.save();
+    ctx.translate(cameraShift + sway, 0);
+
+    for (const b of branches) {
+      ctx.beginPath();
+      ctx.moveTo(b.x1, b.y1);
+      ctx.quadraticCurveTo(b.cx, b.cy, b.x2, b.y2);
+
+      ctx.lineCap = "round";
+      ctx.lineWidth = b.width;
+
+      ctx.strokeStyle =
+        b.depth > 5 ? "#302a2b" :
+        b.depth > 3 ? "#443536" :
+        "#634849";
+
+      ctx.stroke();
+
+      // Small bark highlight.
+      if (b.width > 6) {
+        ctx.beginPath();
+        ctx.moveTo(b.x1 - b.width*.13, b.y1);
+        ctx.quadraticCurveTo(
+          b.cx - b.width*.13,
+          b.cy,
+          b.x2 - b.width*.13,
+          b.y2
+        );
+
+        ctx.strokeStyle = "rgba(181,135,111,.13)";
+        ctx.lineWidth = Math.max(1, b.width*.12);
+        ctx.stroke();
+      }
+    }
+
+    for (const flower of blossoms) {
+      drawFlowerCluster(flower, time);
+    }
+
+    ctx.restore();
+  }
+
+  function drawSingleFlower(x, y, size, rotation, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.globalAlpha = alpha;
+
+    const shades = [
+      "#bd9495",
+      "#cba4a1",
+      "#b4878c",
+      "#d4b4aa"
+    ];
+
+    const color = shades[
+      Math.floor(Math.random() * shades.length)
+    ];
+
+    for (let i = 0; i < 5; i++) {
+      ctx.save();
+      ctx.rotate(i * Math.PI * 2 / 5);
+
+      ctx.beginPath();
+      ctx.ellipse(
+        0, -size*.65,
+        size*.38, size*.72,
+        0, 0, Math.PI*2
+      );
+
+      ctx.fillStyle = color;
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    ctx.beginPath();
+    ctx.arc(0, 0, size*.15, 0, Math.PI*2);
+    ctx.fillStyle = "#c4a37b";
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawFlowerCluster(f, time) {
+    const bloom = clamp(
+      (time - startTime - f.delay) / 1400,
+      0, 1
+    );
+
+    if (bloom <= 0) return;
+
+    const sway = Math.sin(time*.0008 + f.x*.01) * 1.3;
+
+    ctx.save();
+    ctx.translate(f.x + sway, f.y);
+    ctx.scale(smooth(bloom), smooth(bloom));
+
+    for (let i = 0; i < f.count; i++) {
+      const angle = f.angle + i * 2.4;
+      const distance = i === 0 ? 0 : 4 + (i%3)*3;
+
+      drawSingleFlower(
+        Math.cos(angle)*distance,
+        Math.sin(angle)*distance,
+        f.size,
+        angle,
+        .87
+      );
+    }
+
+    ctx.restore();
+  }
+
+  function createPetal(initial = false) {
+    petals.push({
+      x: rand(-20, W + 20),
+      y: initial ? rand(-H, H) : -20,
+      speed: rand(.4, 1.2),
+      drift: rand(-.5, .5),
+      rotation: rand(0, Math.PI*2),
+      spin: rand(-.025, .025),
+      size: rand(3, 7),
+      depth: rand(.4, 1.3),
+      opacity: rand(.3, .75)
+    });
+  }
+
+  function drawPetals(time, dt) {
+    if (Math.random() < .045 && petals.length < 100) {
+      createPetal();
+    }
+
+    for (let i = petals.length - 1; i >= 0; i--) {
+      const p = petals[i];
+
+      p.y += p.speed * dt;
+      p.x += (p.drift + Math.sin(time*.001 + p.y*.012)*.45) * dt;
+      p.rotation += p.spin * dt;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.scale(p.depth, p.depth);
+      ctx.rotate(p.rotation);
+      ctx.globalAlpha = p.opacity;
+
+      ctx.beginPath();
+      ctx.moveTo(0, -p.size);
+      ctx.bezierCurveTo(
+        p.size, -p.size*.7,
+        p.size, p.size*.6,
+        0, p.size
+      );
+      ctx.bezierCurveTo(
+        -p.size, p.size*.6,
+        -p.size, -p.size*.7,
+        0, -p.size
+      );
+
+      ctx.fillStyle = "#cba3a2";
+      ctx.fill();
+
+      ctx.restore();
+
+      if (p.y > H + 30) {
+        petals.splice(i, 1);
+      }
+    }
+  }
+
+  function updateScroll() {
+    const rect = world.getBoundingClientRect();
+    const maxScroll = world.offsetHeight - H;
+
+    progress = maxScroll > 0
+      ? clamp(-rect.top / maxScroll, 0, 1)
+      : 0;
+
+    const introFade = 1 - smooth(
+      clamp(progress / .32, 0, 1)
+    );
+
+    intro.style.opacity = introFade;
+
+    const reveal = smooth(
+      clamp((progress - .25) / .48, 0, 1)
+    );
+
+    letter.style.opacity = reveal;
+    letter.style.pointerEvents = reveal > .95 ? "auto" : "none";
+
+    if (W > 700) {
+      letter.style.transform =
+        `translateY(calc(-50% + ${(1-reveal)*35}px))`;
+    } else {
+      letter.style.transform =
+        `translateY(${(1-reveal)*35}px)`;
+    }
+  }
+
+  function animate(time) {
+    const dt = previousTime
+      ? Math.min((time - previousTime) / 16.67, 2)
+      : 1;
+
+    previousTime = time;
+
+    ctx.clearRect(0, 0, W, H);
+
+    drawSky();
+    drawLandscape(time);
+    drawBranches(time);
+    drawPetals(time, dt);
+
+    requestAnimationFrame(animate);
+  }
+
+  // Start everything.
+  for (let i = 0; i < 48; i++) {
+    createPetal(true);
+  }
+
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  window.addEventListener("resize", resize);
+
+  resize();
+  requestAnimationFrame(animate);
+})();
+</script>
+
+</body>
+</html>
