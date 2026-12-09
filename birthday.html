@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Surprise 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe0eb, #fff0f5, #fce4ec);
+    color: #75465c;
+    overflow-x: hidden;
+}
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    width: 0;
+    background: #e88eae;
+    transition: width 0.5s;
+    z-index: 20;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #f3a6bd;
+    opacity: 0.5;
+    animation: floatUp 9s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.page.active {
+    display: flex;
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    background: rgba(255,255,255,0.9);
+    width: 100%;
+    max-width: 650px;
+    padding: 40px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(180,100,130,0.13);
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #d66f98;
+    font-size: clamp(30px, 6vw, 43px);
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #cf7899;
+    margin-bottom: 15px;
+}
+
+p {
+    line-height: 1.9;
+    margin: 12px 0;
+}
+
+button {
+    border: none;
+    background: #e995b2;
+    color: white;
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 12px 6px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #d9789d;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(200,100,140,0.2);
+}
+
+button:disabled {
+    background: #e9c8d5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.small {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* LETTER */
+.envelope {
+    font-size: 75px;
+    cursor: pointer;
+    margin: 20px;
+    transition: transform 0.3s;
+}
+
+.envelope:hover {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.letter {
+    display: none;
+    background: #fff7fa;
+    border: 1px solid #f5d4e0;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: left;
+    line-height: 2;
+    margin-top: 20px;
+    animation: appear 0.5s ease;
+}
+
+/* CAKE */
+.cake {
+    font-size: 85px;
+    margin: 15px;
+}
+
+.candles {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    max-width: 360px;
+    margin: 25px auto;
+}
+
+.candle {
+    font-size: 29px;
+    cursor: pointer;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.candle:hover {
+    transform: scale(1.2);
+}
+
+.candle.blown {
+    opacity: 0.35;
+    filter: grayscale(1);
+    transform: scale(0.85);
+}
+
+/* APPRECIATION */
+.appreciation {
+    background: linear-gradient(145deg, #fff7fa, #ffe8f0);
+    border: 1px solid #f8d5e2;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 22px 0;
+}
+
+.appreciation p {
+    margin: 16px 0;
+}
+
+.big-heart {
+    font-size: 65px;
+    display: inline-block;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* ACHIEVEMENT */
+.trophy {
+    font-size: 85px;
+    margin: 20px;
+    animation: trophy 2s ease-in-out infinite;
+}
+
+@keyframes trophy {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.achievement {
+    background: linear-gradient(135deg, #fff1c9, #fff8e8);
+    border: 2px solid #f5d58c;
+    border-radius: 18px;
+    padding: 23px;
+    margin: 20px 0;
+}
+
+/* FINAL WISH */
+.final-card {
+    background: linear-gradient(145deg, #fff, #fff0f6);
+}
+
+.final-heart {
+    font-size: 85px;
+    margin: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.final-message {
+    margin: 20px auto;
+    max-width: 470px;
+}
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    animation: fall 3.5s linear forwards;
+    z-index: 50;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 420px) {
+    .card {
+        padding: 30px 18px;
+    }
+
+    .candles {
+        gap: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- PAGE 1: WELCOME -->
+<section class="page active" id="page1">
+    <div class="card">
+        <h1>Happy Birthday!! 🎀</h1>
+        <div style="font-size:65px; margin:15px;">🎂</div>
+
+        <p>Today is all about you!</p>
+
+        <p>
+            So I've put together a little surprise.
+            Nothing too crazy... hopefully. 😌
+        </p>
+
+        <p>Just sit back, relax, and enjoy your day. 💗</p>
+
+        <button onclick="nextPage(2)">Let's Begin ✨</button>
+    </div>
+</section>
+
+<!-- PAGE 2: LETTER -->
+<section class="page" id="page2">
+    <div class="card">
+        <h1>A Little Letter 💌</h1>
+
+        <p>There's something I'd like you to read first.</p>
+
+        <div class="envelope" onclick="openLetter()">💌</div>
+        <p class="small">Tap the envelope to open it</p>
+
+        <div class="letter" id="letter">
+            Dear Birthday Girl,
+
+            <br><br>
+
+            Happy Birthday! ❤️
+
+            <br><br>
+
+            I hope this year brings you countless reasons
+            to smile, wonderful memories, unexpected
+            adventures, and everything your heart has
+            been wishing for.
+
+            <br><br>
+
+            Keep being yourself, keep chasing your dreams,
+            and never lose that little spark that makes
+            you who you are.
+
+            <br><br>
+
+            You deserve all the happiness in the world.
+            I hope today reminds you just how special you are.
+
+            <br><br>
+
+            With lots of love,
+            <br>
+            Your favourite human. 😌
+        </div>
+
+        <button onclick="nextPage(3)">Continue 💗</button>
+    </div>
+</section>
+
+<!-- PAGE 3: CAKE -->
+<section class="page" id="page3">
+    <div class="card">
+        <h1>Make a Wish! 🎂</h1>
+
+        <p>18 candles. One birthday. One very special wish.</p>
+        <p>Tap each candle to blow it out!</p>
+
+        <div class="cake">🎂</div>
+
+        <div class="candles" id="candles"></div>
+
+        <p id="candleCount">Candles blown: 0 / 18</p>
+
+        <button id="cakeContinue" disabled onclick="nextPage(4)">
+            Continue 💗
+        </button>
+    </div>
+</section>
+
+<!-- PAGE 4: APPRECIATION -->
+<section class="page" id="page4">
+    <div class="card">
+        <h1>A Little Reminder ❤️</h1>
+
+        <div class="big-heart">💗</div>
+
+        <div class="appreciation">
+            <h2>You Matter More Than You Know</h2>
+
+            <p>
+                Sometimes, we don't realise how much
+                the people around us mean to us.
+            </p>
+
+            <p>
+                So here's a little reminder:
+                your presence makes a difference.
+                Your laughter, your kindness, your
+                personality, and even your random
+                little moments are worth appreciating.
+            </p>
+
+            <p>
+                I hope you always find reasons to smile,
+                people who genuinely care about you,
+                and moments that make life beautiful.
+            </p>
+
+            <p><strong>Never forget how special you are. 🌷</strong></p>
+        </div>
+
+        <button onclick="nextPage(5)">One More Surprise ✨</button>
+    </div>
+</section>
+
+<!-- PAGE 5: ACHIEVEMENT -->
+<section class="page" id="page5">
+    <div class="card">
+        <h1>Achievement Unlocked!</h1>
+
+        <div class="trophy">🏆</div>
+
+        <div class="achievement">
+            <h2>Birthday Legend</h2>
+
+            <p>⭐ +1000 Friendship Points</p>
+            <p>🎂 Unlimited Cake Privileges</p>
+            <p>💗 Lifetime Happiness Upgrade</p>
+            <p>🌸 One More Year of Being Amazing</p>
+
+            <h2 style="margin-top:20px;">Rank: ICONIC 👑</h2>
+        </div>
+
+        <p>Achievement successfully unlocked!</p>
+
+        <button onclick="nextPage(6)">Your Final Surprise 🎁</button>
+    </div>
+</section>
+
+<!-- PAGE 6: FINAL WISH -->
+<section class="page" id="page6">
+    <div class="card final-card">
+        <h1>And Finally... 💗</h1>
+
+        <div class="final-heart">🎀</div>
+
+        <div class="final-message">
+            <h2>Happy Birthday Once Again!</h2>
+
+            <p>
+                May this new chapter of your life be filled
+                with happiness, beautiful memories,
+                exciting opportunities, and endless smiles.
+            </p>
+
+            <p>
+                May you achieve the things you've been
+                dreaming of and find happiness in even
+                the smallest moments.
+            </p>
+
+            <p>
+                Keep shining, keep smiling, and keep
+                being wonderfully you.
+            </p>
+
+            <h2 style="margin-top:25px;">
+                You deserve the very best. ❤️
+            </h2>
+
+            <p style="font-family:'Pacifico'; color:#d66f98;">
+                With love, always. 🌷
+            </p>
+        </div>
+
+        <button onclick="celebrate()">Celebrate! 🎉</button>
+
+        <p class="small" id="closingText">
+            Made with a little effort and a lot of love.
+        </p>
+    </div>
+</section>
+
+<script>
+
+/* FLOATING HEARTS */
+for (let i = 0; i < 18; i++) {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDelay = Math.random() * 8 + "s";
+    heart.style.fontSize = (14 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+}
+
+/* PAGE NAVIGATION */
+function nextPage(number) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number).classList.add("active");
+
+    document.getElementById("progress").style.width =
+        ((number - 1) / 5 * 100) + "%";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* LETTER */
+function openLetter() {
+    document.getElementById("letter").style.display = "block";
+}
+
+/* CANDLES */
+const candlesContainer = document.getElementById("candles");
+let blownCandles = 0;
+
+for (let i = 0; i < 18; i++) {
+    const candle = document.createElement("div");
+
+    candle.className = "candle";
+    candle.textContent = "🕯️";
+
+    candle.addEventListener("click", function() {
+        if (candle.classList.contains("blown")) return;
+
+        candle.classList.add("blown");
+        candle.textContent = "💨";
+
+        blownCandles++;
+
+        document.getElementById("candleCount").textContent =
+            "Candles blown: " + blownCandles + " / 18";
+
+        if (blownCandles === 18) {
+            document.getElementById("candleCount").textContent =
+                "All 18 candles blown! Make that wish! 💗";
+
+            document.getElementById("cakeContinue").disabled = false;
+        }
+    });
+
+    candlesContainer.appendChild(candle);
+}
+
+/* FINAL CELEBRATION */
+function celebrate() {
+    launchConfetti();
+
+    document.getElementById("closingText").textContent =
+        "Once again, HAPPY BIRTHDAY!! 🎂❤️";
+
+    const button = document.querySelector("#page6 button");
+    button.textContent = "Sending you lots of love! 💗";
+    button.disabled = true;
+}
+
+/* CONFETTI */
+function launchConfetti() {
+    const symbols = ["💗", "✨", "🎉", "💕", "🌸", "⭐", "🎀"];
+
+    for (let i = 0; i < 100; i++) {
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+        piece.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.animationDelay = Math.random() * 2 + "s";
+        piece.style.fontSize = (12 + Math.random() * 18) + "px";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 5500);
+    }
+}
+
+</script>
+
+</body>
+</html>
