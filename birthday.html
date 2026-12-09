@@ -3,574 +3,654 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Birthday Surprise 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Birthday in Bloom 🌸</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: #24242b;
+  scroll-behavior: smooth;
 }
 
 body {
-    min-height: 100vh;
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #ffe0eb, #fff0f5, #fce4ec);
-    color: #75465c;
-    overflow-x: hidden;
+  background: #24242b;
+  color: #eaded5;
+  font-family: 'DM Sans', sans-serif;
 }
 
-.progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 5px;
-    width: 0;
-    background: #e88eae;
-    transition: width 0.5s;
-    z-index: 20;
+.scroll-world {
+  height: 240vh;
+  position: relative;
 }
 
-.heart {
-    position: fixed;
-    bottom: -30px;
-    color: #f3a6bd;
-    opacity: 0.5;
-    animation: floatUp 9s linear infinite;
-    pointer-events: none;
-    z-index: 0;
+.stage {
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  background: #38343d;
 }
 
-@keyframes floatUp {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+#landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.page {
-    min-height: 100vh;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 35px 16px;
-    position: relative;
-    z-index: 1;
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
 }
 
-.page.active {
-    display: flex;
-    animation: appear 0.7s ease;
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(25,24,30,.08), transparent 45%, rgba(25,24,30,.3)),
+    linear-gradient(0deg, rgba(23,23,29,.45), transparent 32%, rgba(23,23,29,.15));
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.top-label {
+  position: absolute;
+  z-index: 5;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(240,224,211,.75);
+  font-size: 9px;
+  letter-spacing: 4px;
+  white-space: nowrap;
+  text-transform: uppercase;
 }
 
-.card {
-    background: rgba(255,255,255,0.9);
-    width: 100%;
-    max-width: 650px;
-    padding: 40px 25px;
-    border-radius: 25px;
-    text-align: center;
-    box-shadow: 0 12px 35px rgba(180,100,130,0.13);
+.intro {
+  position: absolute;
+  z-index: 5;
+  left: 8%;
+  top: 42%;
+  transform: translateY(-50%);
+  max-width: 390px;
+  transition: opacity .2s;
 }
 
-h1 {
-    font-family: 'Pacifico', cursive;
-    color: #d66f98;
-    font-size: clamp(30px, 6vw, 43px);
-    margin-bottom: 15px;
+.intro small {
+  color: #c6a29b;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
 }
 
-h2 {
-    color: #cf7899;
-    margin-bottom: 15px;
+.intro h1 {
+  margin-top: 18px;
+  color: #eee0d7;
+  font: 400 clamp(55px, 7vw, 94px)/.88 'Cormorant Garamond', serif;
 }
 
-p {
-    line-height: 1.9;
-    margin: 12px 0;
+.intro h1 span {
+  display: block;
+  color: #c7a09c;
+  font-style: italic;
 }
 
-button {
-    border: none;
-    background: #e995b2;
-    color: white;
-    padding: 13px 27px;
-    border-radius: 30px;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    margin: 12px 6px;
-    transition: 0.2s;
+.intro p {
+  margin-top: 25px;
+  max-width: 260px;
+  color: rgba(239,221,211,.72);
+  font-size: 12px;
+  line-height: 1.9;
 }
 
-button:hover {
-    background: #d9789d;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(200,100,140,0.2);
+.scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 36px;
+  color: #d4b5a9;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
-button:disabled {
-    background: #e9c8d5;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
+.scroll-line {
+  height: 1px;
+  width: 42px;
+  background: #c7a09c;
+  animation: pulse 1.8s infinite;
 }
 
-.small {
-    font-size: 12px;
-    opacity: 0.7;
-}
-
-/* LETTER */
-.envelope {
-    font-size: 75px;
-    cursor: pointer;
-    margin: 20px;
-    transition: transform 0.3s;
-}
-
-.envelope:hover {
-    transform: scale(1.1) rotate(-5deg);
+@keyframes pulse {
+  50% { width: 65px; opacity: .5; }
 }
 
 .letter {
-    display: none;
-    background: #fff7fa;
-    border: 1px solid #f5d4e0;
-    padding: 25px;
-    border-radius: 15px;
-    text-align: left;
-    line-height: 2;
-    margin-top: 20px;
-    animation: appear 0.5s ease;
+  position: absolute;
+  z-index: 6;
+  right: 9%;
+  top: 50%;
+  width: min(380px, 35vw);
+  padding: 40px;
+  transform: translateY(calc(-50% + 35px));
+  opacity: 0;
+  background: rgba(38,35,42,.76);
+  border: 1px solid rgba(223,197,182,.2);
+  box-shadow: 0 25px 80px rgba(0,0,0,.2);
+  backdrop-filter: blur(18px);
+  pointer-events: none;
 }
 
-/* CAKE */
-.cake {
-    font-size: 85px;
-    margin: 15px;
+.letter .eyebrow {
+  color: #c69c96;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
-.candles {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 12px;
-    max-width: 360px;
-    margin: 25px auto;
+.letter h2 {
+  margin: 18px 0 24px;
+  font: 400 clamp(43px, 5vw, 64px)/.95 'Cormorant Garamond', serif;
+  color: #eee0d7;
 }
 
-.candle {
-    font-size: 29px;
-    cursor: pointer;
-    transition: 0.2s;
-    user-select: none;
+.letter h2 span {
+  color: #c69c96;
+  font-style: italic;
 }
 
-.candle:hover {
-    transform: scale(1.2);
+.letter .rule {
+  height: 1px;
+  width: 40px;
+  background: #b58c85;
+  margin-bottom: 23px;
 }
 
-.candle.blown {
-    opacity: 0.35;
-    filter: grayscale(1);
-    transform: scale(0.85);
+.letter p {
+  color: #d4c4bc;
+  font-size: 12px;
+  line-height: 2;
 }
 
-/* APPRECIATION */
-.appreciation {
-    background: linear-gradient(145deg, #fff7fa, #ffe8f0);
-    border: 1px solid #f8d5e2;
-    border-radius: 18px;
-    padding: 25px;
-    margin: 22px 0;
+.signature {
+  margin-top: 26px;
+  color: #c69c96;
+  font: italic 25px 'Cormorant Garamond', serif;
 }
 
-.appreciation p {
-    margin: 16px 0;
+.end-note {
+  position: absolute;
+  z-index: 5;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(238,218,208,.6);
+  font-size: 9px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  text-transform: uppercase;
 }
 
-.big-heart {
-    font-size: 65px;
-    display: inline-block;
-    animation: heartbeat 1.5s infinite;
+@media(max-width: 700px) {
+  .scroll-world { height: 230vh; }
+
+  .top-label {
+    top: 22px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .intro {
+    left: 8%;
+    top: 27%;
+    max-width: 300px;
+  }
+
+  .intro h1 { font-size: 64px; }
+  .intro p { max-width: 230px; }
+
+  .letter {
+    width: calc(100% - 40px);
+    max-width: 410px;
+    right: 20px;
+    top: auto;
+    bottom: 8%;
+    padding: 27px;
+    transform: translateY(30px);
+  }
+
+  .letter h2 { font-size: 49px; }
+  .letter p { font-size: 11px; }
+
+  .end-note { font-size: 8px; }
 }
 
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-}
-
-/* ACHIEVEMENT */
-.trophy {
-    font-size: 85px;
-    margin: 20px;
-    animation: trophy 2s ease-in-out infinite;
-}
-
-@keyframes trophy {
-    0%, 100% { transform: rotate(-5deg); }
-    50% { transform: rotate(5deg); }
-}
-
-.achievement {
-    background: linear-gradient(135deg, #fff1c9, #fff8e8);
-    border: 2px solid #f5d58c;
-    border-radius: 18px;
-    padding: 23px;
-    margin: 20px 0;
-}
-
-/* FINAL WISH */
-.final-card {
-    background: linear-gradient(145deg, #fff, #fff0f6);
-}
-
-.final-heart {
-    font-size: 85px;
-    margin: 20px;
-    animation: heartbeat 1.5s infinite;
-}
-
-.final-message {
-    margin: 20px auto;
-    max-width: 470px;
-}
-
-.confetti {
-    position: fixed;
-    top: -15px;
-    animation: fall 3.5s linear forwards;
-    z-index: 50;
-    pointer-events: none;
-}
-
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 0;
-    }
-}
-
-@media(max-width: 420px) {
-    .card {
-        padding: 30px 18px;
-    }
-
-    .candles {
-        gap: 8px;
-    }
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-line { animation: none; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="progress" id="progress"></div>
+<div class="scroll-world" id="world">
+  <main class="stage">
+    <canvas id="landscape"></canvas>
+    <div class="grain"></div>
+    <div class="shade"></div>
 
-<!-- PAGE 1: WELCOME -->
-<section class="page active" id="page1">
-    <div class="card">
-        <h1>Happy Birthday!! 🎀</h1>
-        <div style="font-size:65px; margin:15px;">🎂</div>
+    <div class="top-label">A little something for you · 2026</div>
 
-        <p>Today is all about you!</p>
+    <section class="intro" id="intro">
+      <small>A moment in time</small>
+      <h1>Somewhere<br>in <span>spring.</span></h1>
+      <p>
+        A quiet little place, a sky full of memories,
+        and a wish waiting just for you.
+      </p>
+      <div class="scroll-hint">
+        <span class="scroll-line"></span>
+        Scroll to discover
+      </div>
+    </section>
 
-        <p>
-            So I've put together a little surprise.
-            Nothing too crazy... hopefully. 😌
-        </p>
+    <article class="letter" id="letter">
+      <div class="eyebrow">A wish just for you</div>
+      <h2>Happy <span>Birthday.</span></h2>
+      <div class="rule"></div>
 
-        <p>Just sit back, relax, and enjoy your day. 💗</p>
+      <p>
+        Like cherry blossoms welcoming spring, may this new chapter
+        of your life bring beautiful beginnings.
 
-        <button onclick="nextPage(2)">Let's Begin ✨</button>
-    </div>
-</section>
+        <br><br>
 
-<!-- PAGE 2: LETTER -->
-<section class="page" id="page2">
-    <div class="card">
-        <h1>A Little Letter 💌</h1>
+        May you always find sunshine after the rain, reasons to smile
+        on difficult days, and little moments that make life magical.
 
-        <p>There's something I'd like you to read first.</p>
+        <br><br>
 
-        <div class="envelope" onclick="openLetter()">💌</div>
-        <p class="small">Tap the envelope to open it</p>
+        Keep growing, keep dreaming, and never stop blooming.
+      </p>
 
-        <div class="letter" id="letter">
-            Dear Birthday Girl,
+      <div class="signature">With a little love ♡</div>
+    </article>
 
-            <br><br>
-
-            Happy Birthday! ❤️
-
-            <br><br>
-
-            I hope this year brings you countless reasons
-            to smile, wonderful memories, unexpected
-            adventures, and everything your heart has
-            been wishing for.
-
-            <br><br>
-
-            Keep being yourself, keep chasing your dreams,
-            and never lose that little spark that makes
-            you who you are.
-
-            <br><br>
-
-            You deserve all the happiness in the world.
-            I hope today reminds you just how special you are.
-
-            <br><br>
-
-            With lots of love,
-            <br>
-            Your favourite human. 😌
-        </div>
-
-        <button onclick="nextPage(3)">Continue 💗</button>
-    </div>
-</section>
-
-<!-- PAGE 3: CAKE -->
-<section class="page" id="page3">
-    <div class="card">
-        <h1>Make a Wish! 🎂</h1>
-
-        <p>18 candles. One birthday. One very special wish.</p>
-        <p>Tap each candle to blow it out!</p>
-
-        <div class="cake">🎂</div>
-
-        <div class="candles" id="candles"></div>
-
-        <p id="candleCount">Candles blown: 0 / 18</p>
-
-        <button id="cakeContinue" disabled onclick="nextPage(4)">
-            Continue 💗
-        </button>
-    </div>
-</section>
-
-<!-- PAGE 4: APPRECIATION -->
-<section class="page" id="page4">
-    <div class="card">
-        <h1>A Little Reminder ❤️</h1>
-
-        <div class="big-heart">💗</div>
-
-        <div class="appreciation">
-            <h2>You Matter More Than You Know</h2>
-
-            <p>
-                Sometimes, we don't realise how much
-                the people around us mean to us.
-            </p>
-
-            <p>
-                So here's a little reminder:
-                your presence makes a difference.
-                Your laughter, your kindness, your
-                personality, and even your random
-                little moments are worth appreciating.
-            </p>
-
-            <p>
-                I hope you always find reasons to smile,
-                people who genuinely care about you,
-                and moments that make life beautiful.
-            </p>
-
-            <p><strong>Never forget how special you are. 🌷</strong></p>
-        </div>
-
-        <button onclick="nextPage(5)">One More Surprise ✨</button>
-    </div>
-</section>
-
-<!-- PAGE 5: ACHIEVEMENT -->
-<section class="page" id="page5">
-    <div class="card">
-        <h1>Achievement Unlocked!</h1>
-
-        <div class="trophy">🏆</div>
-
-        <div class="achievement">
-            <h2>Birthday Legend</h2>
-
-            <p>⭐ +1000 Friendship Points</p>
-            <p>🎂 Unlimited Cake Privileges</p>
-            <p>💗 Lifetime Happiness Upgrade</p>
-            <p>🌸 One More Year of Being Amazing</p>
-
-            <h2 style="margin-top:20px;">Rank: ICONIC 👑</h2>
-        </div>
-
-        <p>Achievement successfully unlocked!</p>
-
-        <button onclick="nextPage(6)">Your Final Surprise 🎁</button>
-    </div>
-</section>
-
-<!-- PAGE 6: FINAL WISH -->
-<section class="page" id="page6">
-    <div class="card final-card">
-        <h1>And Finally... 💗</h1>
-
-        <div class="final-heart">🎀</div>
-
-        <div class="final-message">
-            <h2>Happy Birthday Once Again!</h2>
-
-            <p>
-                May this new chapter of your life be filled
-                with happiness, beautiful memories,
-                exciting opportunities, and endless smiles.
-            </p>
-
-            <p>
-                May you achieve the things you've been
-                dreaming of and find happiness in even
-                the smallest moments.
-            </p>
-
-            <p>
-                Keep shining, keep smiling, and keep
-                being wonderfully you.
-            </p>
-
-            <h2 style="margin-top:25px;">
-                You deserve the very best. ❤️
-            </h2>
-
-            <p style="font-family:'Pacifico'; color:#d66f98;">
-                With love, always. 🌷
-            </p>
-        </div>
-
-        <button onclick="celebrate()">Celebrate! 🎉</button>
-
-        <p class="small" id="closingText">
-            Made with a little effort and a lot of love.
-        </p>
-    </div>
-</section>
+    <div class="end-note">May life always be in bloom</div>
+  </main>
+</div>
 
 <script>
+const canvas = document.getElementById("landscape");
+const ctx = canvas.getContext("2d");
 
-/* FLOATING HEARTS */
-for (let i = 0; i < 18; i++) {
-    const heart = document.createElement("div");
+const world = document.getElementById("world");
+const intro = document.getElementById("intro");
+const letter = document.getElementById("letter");
 
-    heart.className = "heart";
-    heart.textContent = "♥";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDelay = Math.random() * 8 + "s";
-    heart.style.fontSize = (14 + Math.random() * 20) + "px";
+let W, H, DPR;
+let tree = [];
+let flowers = [];
+let fallingPetals = [];
+let scrollProgress = 0;
+let lastTime = 0;
 
-    document.body.appendChild(heart);
+const rand = (a,b) => a + Math.random() * (b-a);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const smooth = t => t*t*(3-2*t);
+
+function resize() {
+  W = window.innerWidth;
+  H = window.innerHeight;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  canvas.style.width = W + "px";
+  canvas.style.height = H + "px";
+
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  buildTree();
 }
 
-/* PAGE NAVIGATION */
-function nextPage(number) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
+function buildTree() {
+  tree = [];
+  flowers = [];
+
+  const mobile = W < 700;
+  const rootX = mobile ? W*.12 : W*.28;
+  const rootY = H*1.04;
+  const trunkLength = Math.min(H*.37, 330);
+
+  function branch(x,y,angle,length,width,depth) {
+    const bend = rand(-.12,.12);
+    const curve = rand(-.16,.16);
+
+    const endX = x + Math.cos(angle+bend)*length;
+    const endY = y + Math.sin(angle+bend)*length;
+
+    const controlX = (x+endX)/2 + Math.sin(angle)*length*curve;
+    const controlY = (y+endY)/2 - Math.cos(angle)*length*curve;
+
+    tree.push({
+      x,y,endX,endY,controlX,controlY,width,depth
     });
 
-    document.getElementById("page" + number).classList.add("active");
-
-    document.getElementById("progress").style.width =
-        ((number - 1) / 5 * 100) + "%";
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-/* LETTER */
-function openLetter() {
-    document.getElementById("letter").style.display = "block";
-}
-
-/* CANDLES */
-const candlesContainer = document.getElementById("candles");
-let blownCandles = 0;
-
-for (let i = 0; i < 18; i++) {
-    const candle = document.createElement("div");
-
-    candle.className = "candle";
-    candle.textContent = "🕯️";
-
-    candle.addEventListener("click", function() {
-        if (candle.classList.contains("blown")) return;
-
-        candle.classList.add("blown");
-        candle.textContent = "💨";
-
-        blownCandles++;
-
-        document.getElementById("candleCount").textContent =
-            "Candles blown: " + blownCandles + " / 18";
-
-        if (blownCandles === 18) {
-            document.getElementById("candleCount").textContent =
-                "All 18 candles blown! Make that wish! 💗";
-
-            document.getElementById("cakeContinue").disabled = false;
-        }
-    });
-
-    candlesContainer.appendChild(candle);
-}
-
-/* FINAL CELEBRATION */
-function celebrate() {
-    launchConfetti();
-
-    document.getElementById("closingText").textContent =
-        "Once again, HAPPY BIRTHDAY!! 🎂❤️";
-
-    const button = document.querySelector("#page6 button");
-    button.textContent = "Sending you lots of love! 💗";
-    button.disabled = true;
-}
-
-/* CONFETTI */
-function launchConfetti() {
-    const symbols = ["💗", "✨", "🎉", "💕", "🌸", "⭐", "🎀"];
-
-    for (let i = 0; i < 100; i++) {
-        const piece = document.createElement("div");
-
-        piece.className = "confetti";
-        piece.textContent =
-            symbols[Math.floor(Math.random() * symbols.length)];
-
-        piece.style.left = Math.random() * 100 + "vw";
-        piece.style.animationDelay = Math.random() * 2 + "s";
-        piece.style.fontSize = (12 + Math.random() * 18) + "px";
-
-        document.body.appendChild(piece);
-
-        setTimeout(() => piece.remove(), 5500);
+    if(depth <= 1) {
+      const count = Math.floor(rand(4,9));
+      for(let i=0;i<count;i++) {
+        flowers.push({
+          x:endX+rand(-17,17),
+          y:endY+rand(-14,14),
+          size:rand(2.2,4.5),
+          delay:rand(0,2400),
+          rotation:rand(0,6.28),
+          count:Math.floor(rand(3,7))
+        });
+      }
+      return;
     }
+
+    const nextLength = length*rand(.68,.81);
+    const nextWidth = width*rand(.62,.79);
+    const spread = depth>4 ? rand(.25,.43) : rand(.38,.65);
+
+    branch(endX,endY,angle-spread,nextLength,nextWidth,depth-1);
+    branch(endX,endY,angle+spread*rand(.75,1.25),
+      nextLength*rand(.75,1.05),nextWidth,depth-1);
+
+    if(depth>3 && Math.random()>.4) {
+      branch(endX,endY,angle+rand(-.15,.15),
+        nextLength*.82,nextWidth*.8,depth-1);
+    }
+  }
+
+  branch(rootX,rootY,-Math.PI/2, trunkLength, 21, 8);
 }
 
-</script>
+function drawSky() {
+  const sky = ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,"#34343e");
+  sky.addColorStop(.35,"#5d505c");
+  sky.addColorStop(.66,"#82666a");
+  sky.addColorStop(1,"#34333d");
 
+  ctx.fillStyle = sky;
+  ctx.fillRect(0,0,W,H);
+
+  // Soft, muted sun
+  const sx = W*.49;
+  const sy = H*.43;
+
+  const glow = ctx.createRadialGradient(sx,sy,5,sx,sy,H*.4);
+  glow.addColorStop(0,"rgba(218,180,150,.24)");
+  glow.addColorStop(.5,"rgba(184,139,133,.08)");
+  glow.addColorStop(1,"rgba(184,139,133,0)");
+
+  ctx.fillStyle = glow;
+  ctx.fillRect(0,0,W,H);
+
+  ctx.beginPath();
+  ctx.arc(sx,sy,Math.min(W,H)*.07,0,Math.PI*2);
+  ctx.fillStyle = "rgba(220,190,162,.48)";
+  ctx.fill();
+}
+
+function drawMountain(points, fill, offset) {
+  ctx.beginPath();
+  ctx.moveTo(points[0][0]+offset, points[0][1]);
+
+  for(let i=1;i<points.length;i++) {
+    const p = points[i];
+    ctx.lineTo(p[0]+offset,p[1]);
+  }
+
+  ctx.lineTo(W+100,H);
+  ctx.lineTo(-100,H);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+function drawLandscape() {
+  const p = scrollProgress;
+
+  // Far mountain layer moves very slowly
+  drawMountain([
+    [-50,H*.68],[W*.12,H*.55],[W*.25,H*.63],
+    [W*.44,H*.49],[W*.62,H*.64],[W*.82,H*.52],
+    [W+50,H*.67]
+  ],"#655762",-p*25);
+
+  // Middle mountain layer
+  drawMountain([
+    [-50,H*.75],[W*.15,H*.64],[W*.32,H*.70],
+    [W*.51,H*.59],[W*.72,H*.70],[W+50,H*.62]
+  ],"#4c454f",-p*55);
+
+  // Foreground hills
+  drawMountain([
+    [-50,H*.83],[W*.18,H*.74],[W*.35,H*.81],
+    [W*.65,H*.72],[W*.84,H*.80],[W+50,H*.73]
+  ],"#393740",-p*90);
+
+  // Lake
+  const lakeY = H*.82;
+  ctx.fillStyle = "#292a34";
+  ctx.fillRect(0,lakeY,W,H-lakeY);
+
+  for(let i=0;i<45;i++) {
+    const y = lakeY+12+i*4;
+    const x = (i*137-p*120)%(W+100);
+    ctx.fillStyle = `rgba(211,176,158,${.025+(i%4)*.012})`;
+    ctx.fillRect(x,y,rand(25,95),1);
+  }
+}
+
+function drawTree(time) {
+  const mobile = W<700;
+  const shift = scrollProgress * (mobile ? 34 : 60);
+  const sway = Math.sin(time*.00045)*1.8;
+
+  ctx.save();
+  ctx.translate(shift+sway,0);
+
+  // Main branches and twigs
+  for(const b of tree) {
+    ctx.beginPath();
+    ctx.moveTo(b.x,b.y);
+    ctx.quadraticCurveTo(b.controlX,b.controlY,b.endX,b.endY);
+
+    ctx.strokeStyle = b.depth>4 ? "#302b2c" :
+                      b.depth>2 ? "#453536" : "#604747";
+    ctx.lineWidth = b.width;
+    ctx.lineCap = "round";
+    ctx.stroke();
+
+    if(b.width>5) {
+      ctx.beginPath();
+      ctx.moveTo(b.x-b.width*.12,b.y);
+      ctx.quadraticCurveTo(
+        b.controlX-b.width*.12,b.controlY,
+        b.endX-b.width*.12,b.endY
+      );
+      ctx.strokeStyle = "rgba(181,135,111,.13)";
+      ctx.lineWidth = Math.max(1,b.width*.13);
+      ctx.stroke();
+    }
+  }
+
+  for(const f of flowers) drawFlowerCluster(f,time);
+
+  ctx.restore();
+}
+
+function petalShape(size, color) {
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.bezierCurveTo(
+    -size*.9,-size*.7,
+    -size*.65,-size*1.65,
+    0,-size*1.7
+  );
+  ctx.bezierCurveTo(
+    size*.65,-size*1.65,
+    size*.9,-size*.7,
+    0,0
+  );
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function drawBlossom(x,y,size,rotation,alpha) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(rotation);
+  ctx.globalAlpha = alpha;
+
+  const colors = ["#c39a99","#d0aaa5","#b98d91","#dfc1b2"];
+  const color = colors[Math.floor(Math.random()*colors.length)];
+
+  for(let i=0;i<5;i++) {
+    ctx.save();
+    ctx.rotate(i*Math.PI*2/5);
+    petalShape(size,color);
+    ctx.restore();
+  }
+
+  ctx.beginPath();
+  ctx.arc(0,0,size*.15,0,Math.PI*2);
+  ctx.fillStyle = "#c6a77c";
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawFlowerCluster(f,time) {
+  const progress = clamp(
+    (time-lastTime-f.delay+bloomStartOffset)/1400,0,1
+  );
+
+  // The actual bloom timing is calculated against the page animation clock.
+  const bloom = clamp((time-bloomStart-f.delay)/1400,0,1);
+  if(bloom<=0) return;
+
+  ctx.save();
+  ctx.translate(f.x,f.y);
+  ctx.scale(smooth(bloom),smooth(bloom));
+
+  for(let i=0;i<f.count;i++) {
+    const a = f.rotation+i*2.4;
+    const d = i===0 ? 0 : 4+(i%3)*3;
+    drawBlossom(Math.cos(a)*d,Math.sin(a)*d,
+      f.size,a,.86);
+  }
+
+  ctx.restore();
+}
+
+let bloomStart = performance.now();
+let bloomStartOffset = 0;
+
+function createPetal() {
+  fallingPetals.push({
+    x:rand(-20,W+20),
+    y:rand(-H,0),
+    speed:rand(.35,1.1),
+    drift:rand(-.45,.45),
+    rotation:rand(0,6.28),
+    spin:rand(-.025,.025),
+    size:rand(3,6),
+    depth:rand(.35,1),
+    opacity:rand(.3,.75)
+  });
+}
+
+for(let i=0;i<40;i++) createPetal();
+
+function drawFallingPetals(time) {
+  if(Math.random()<.045 && fallingPetals.length<90) createPetal();
+
+  for(let i=fallingPetals.length-1;i>=0;i--) {
+    const p=fallingPetals[i];
+
+    p.y += p.speed;
+    p.x += p.drift+Math.sin(time*.001+p.y*.012)*.5;
+    p.rotation += p.spin;
+
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.scale(p.depth,p.depth);
+    ctx.rotate(p.rotation);
+    ctx.globalAlpha=p.opacity;
+
+    ctx.beginPath();
+    ctx.ellipse(0,0,p.size*.5,p.size,0,0,Math.PI*2);
+    ctx.fillStyle="#cba4a2";
+    ctx.fill();
+
+    ctx.restore();
+
+    if(p.y>H+30) {
+      fallingPetals.splice(i,1);
+    }
+  }
+}
+
+function updateScroll() {
+  const rect=world.getBoundingClientRect();
+  const total=world.offsetHeight-H;
+  scrollProgress=clamp(-rect.top/total,0,1);
+
+  const introOpacity=1-smooth(clamp(scrollProgress/.38,0,1));
+  intro.style.opacity=introOpacity;
+
+  const reveal=smooth(clamp((scrollProgress-.28)/.45,0,1));
+  letter.style.opacity=reveal;
+  letter.style.pointerEvents=reveal>.9 ? "auto":"none";
+
+  if(W>700) {
+    letter.style.transform =
+      `translateY(calc(-50% + ${(1-reveal)*35}px))`;
+  } else {
+    letter.style.transform =
+      `translateY(${(1-reveal)*30}px)`;
+  }
+}
+
+function animate(time) {
+  ctx.clearRect(0,0,W,H);
+
+  drawSky();
+  drawLandscape();
+  drawTree(time);
+  drawFallingPetals(time);
+
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener("scroll",updateScroll,{passive:true});
+window.addEventListener("resize",()=>{
+  resize();
+  updateScroll();
+});
+
+resize();
+updateScroll();
+requestAnimationFrame(animate);
+</script>
 </body>
 </html>
